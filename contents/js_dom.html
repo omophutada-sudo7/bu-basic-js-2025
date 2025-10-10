@@ -146,13 +146,13 @@
         <li>
             element.attribute: change the attribute value of html element
             <button id="btnChangeColor" style="color:red;"
-                onclick="document.getElementById('btnChangeColor').style.color='green';">change attribute</button>
+                onclick="document.getElementById('btnChangeColor').style.color='purple';">change attribute</button>
         </li>
 
         <li>
             element.setAttribute(attribute, value): change the attribute value of html element
             <button id="btnChangeColorByMethod" style="color:red;"
-                onclick="document.getElementById('btnChangeColorByMethod').setAttribute('style', 'color:blue;');">change
+                onclick="document.getElementById('btnChangeColorByMethod').setAttribute('style', 'color:green;');">change
                 attribute</button>
         </li>
     </ul>
@@ -189,7 +189,7 @@
             document.getElementById(id).onchange = function(){code}
         </li>
 
-        <div onmouseover="this.innerHTML=';p';" onmouseout="this.innerHTML='mouse over me';"
+        <div onmouseover="this.innerHTML=';o';" onmouseout="this.innerHTML='mouse over me';"
             onclick="document.writeln(Date());" style="background-color: lightblue; width: 150px; text-align: center;">
             mouse over me
         </div>

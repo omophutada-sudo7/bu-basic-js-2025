@@ -46,7 +46,49 @@
 
 
     <h3>Your solution for assignment</h3>
+    <input id = 'task' type = 'text' name = 'entertask' placeholder = 'Enter new task' />
+    <input id = 'btnAdd' type = 'button' value = 'Add' onclick = 'addTask();' />
+    <input id = 'btnClear' type = 'button' value = 'Clear all todos' onclick = 'clearTodos();'/>
 
+    <ul id = 'todoList'></ul>
+
+    <script>
+      function addTask() {
+        const input = document.getElementById('task');
+        const taskText = input.value.trim();
+
+        if (taskText === "") return;
+
+        const li = document.createElement('li');
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.addEventListener('change',function(){
+          if (this.checked){
+            li.style.textDecoration = 'line-through';
+            li.style.color = 'gray';
+            li.style.opacity = '0.6'
+          } else {
+            li.style.textDecoration = 'line-through';
+            li.style.color = "black";
+            li.style.opacity = "1";
+          }
+        });
+
+        const span = document.createElement('span');
+        span.textContent = " " + taskText;
+
+        li.appendChild(checkbox);
+        li.appendChild(span);
+
+        document.getElementById('todoList').appendChild(li);
+
+        input.value = "";
+      }
+      function clearTodos() {
+        document.getElementById('todoList').innerHTML = "";
+      }
+    </script>
 </body>
 
 </html>

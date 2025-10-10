@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <meta>
+    <meta charset= "UTF-8">
     <title>JS - Exercise</title>
     <style>
         table {
@@ -25,6 +25,7 @@
             white-space: nowrap;
             /* Prevent line break */
         }
+
     </style>
 </head>
 
@@ -48,8 +49,75 @@
 
     </p>
 
-    <h2>Your solution for exercise</h2>
+    <h2>Your Solution For Exercise</h2>
 
 </body>
+    <input id = txtFirstname type = "text" name = "firstame" placeholder = "Enter First Name"/>
+    <input id = txtLastname type = "text" name = "lastname" placeholder = "Enter Last Name"/>
+    <!-- <input> = สร้างช่องรับข้อมูล id = กำหนด ID, type = ประเภท เช่น text, name = " " = ชื่อของช่องข้อมูล พอsubmitจะส่งค่าไปพร้อมกับชื่อใน " ", placeholder = ข้อความแสดงภายในช่อง -->
+    <input id = btnAdd type = "button" value = "Add" onclick = 'addInput();'/>
+    <!-- id = กำหนด id, type button =  กำหนดว่าคือปุ่มทั่วไป ,value = แสดงข้อความบนปุ่ม,onclick = 'addInput()' = เมื่อกดปุ่มจะเรียกใช้ฟังก์ชัน JS ชื่อ addInput()-->
+    <input id = btnResetInput type = "button" value = "Reset Input" onclick = "resetInputs();"/>
+    <input id = btnResetTable type = "button" value = "Reset Table" onclick = 'resetTable();'/>
+    <!-- id = กำหนด id, type button =  กำหนดว่าคือปุ่มทั่วไป,value = แสดงข้อความบนปุ่ม, onclick = 'resetInputs() เมื่อกดปุ่มจะเรียกใช้ฟังก์ชัน JS ชื่อ resetInputs()' -->
+    <table id = "Table1"> <!-- กำหนดชื่อ -->
+        <thead> <!-- Header of Table-->
+            <h2> </h2> 
+            <tr>
+            <!-- Table Row สร้างแถวในตาราง -->
+                <td> First Name </td>
+                <td> Last Name </td>
+                <!-- td = Table Data สร้างช่องข้อมูลในแถว-->
+            </tr>
+        </thead>
+    </table>
+    <script>
+        function resetInputs(){
+            let firstname = document.getElementById('txtFirstname').value;
+            let lastname = document.getElementById('txtLastname').value;
+            document.getElementById('txtFirstname').value = ""
+            document.getElementById('txtLastname').value = ""
+        }
+        function addInput(){
+            const Firstname = document.getElementById("txtFirstname").value;
+            const Lastname = document.getElementById("txtLastname").value;
+            const table = document.getElementById('Table1');
+            const row = table.insertRow();
+            row.insertCell(0).innerText = Firstname;
+            row.insertCell(1).innerText = Lastname;
+        }
+
+        function resetTable(){
+            const table = document.getElementById('Table1');
+            const rowCount = table.rows.length;
+
+            for (let i = rowCount -1; i > 0; i--){
+                table.deleteRow(i)
+            }
+        }
+    </script>
 
 </html>
+
+<!-- 1st fnc -> ประกาศชื่อ function ใช้ function name(){เปิด/ปิดfnc} -->
+<!-- let = ประกาศตัวแปรโดยใช้ let, document.getElementbyId = หาองค์ประกอบ DOM ที่มี id คือ txtFirstname,Lastname -->
+<!-- document.getElementById('txtFirstname').value = "" ดึง txtFirstname มา แล้วกำหนด(.value) = "" คือ ทำให้เป็นช่องว่าง -->
+
+<!-- 2nd fnc ประกาศชื่อ function ใช้ function name(){เปิด/ปิดfnc} -->
+<!-- ดึงค่า value ของช่อง txtFirstname มาเก็บในตัวแปร Firstname (ประกาศด้วย const แปลว่าไม่ตั้งค่าใหม่ให้ตัวแปรนี้หลังจากประกาศ) -->
+<!-- หาองค์ประกอบ <table> ที่มี id="Table1" แล้วเก็บ reference ไว้ในตัวแปร table (เป็น DOM)-->
+<!-- const row = table.insertRow();
+— เรียกmethod insertRow() บนตารางเพื่อ สร้างแถว (<tr>) ใหม่ แล้วคืนค่าเป็น object ของแถว เก็บไว้ใน row
+— insertRow() ถ้าไม่มีค่าใน() จะเพิ่มแถว ต่อท้าย ตาราง (append)-->
+<!-- row.insertCell(0).innertext = Firstname -> ในแถวใหม่ เรียกinsertCell(0) เพื่อสร้าง <td> ในตำแหน่งที่ 0(First Column) 
+- แล้วตั้งค่า .innertext ให้เป็นค่าจากตัวแปร Firstname แสดงข้อความในเซลล์-->
+
+<!-- 3rd fnc ประกาศชื่อ function ใช้ function name(){เปิด/ปิดfnc} -->
+<!-- หา <table id="Table1"> และเก็บ reference ไว้ใน table -->
+<!-- table.rows → เก็บรายการของ <tr> ทั้งหมดในตาราง (ทุกแถว) .length → นับจำนวนแถวทั้งหมดในตาราง
+const rowCount = ... → เก็บจำนวนนั้นไว้ในตัวแปร rowCount-->
+<!-- for loop let i = rowCount - 1
+ประกาศตัวแปร i เริ่มต้นเป็น “แถวสุดท้ายของตาราง”, เงื่อนไข i > 0 -> “ให้ทำซ้ำตราบใดที่ i ยังมากกว่า 0”
+หมายถึงจะ ไม่ลบแถวที่ index = 0 (ซึ่งมักเป็นแถวหัวตาราง <th>), i-- หมายถึง “ลดค่า i ลง 1 ในแต่ละรอบ”
+ทำให้ลูปทำงานถอยหลัง (จากท้าย → มาหัวตาราง), .deleteRow(i) = ลบแถวที่ตำแหน่ง index = i
+ -->
